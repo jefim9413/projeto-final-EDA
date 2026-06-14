@@ -4,7 +4,9 @@
 
 #include "Dictionary.hpp"
 #include "AVLDictionary.hpp"
+#include "RedBlackDictionary.hpp"
 #include "HashChainingDictionary.hpp"
+#include "HashOpenAddressingDictionary.hpp"
 
 void testarDicionario(Dictionary<std::string, int>& dicionario, const std::string& nome) {
     std::cout << nome <<  std::endl;
@@ -40,10 +42,14 @@ void testarDicionario(Dictionary<std::string, int>& dicionario, const std::strin
 
 int main() {
     AVLDictionary<std::string, int> avl;
+    RedBlackDictionary<std::string, int> redBlack;
     HashChainingDictionary<std::string, int> hashChaining;
+    HashOpenAddressingDictionary<std::string, int> hashOpen;
 
     testarDicionario(avl, "AVL");
+    testarDicionario(redBlack, "Rubro-Negra");
     testarDicionario(hashChaining, "Hash com encadeamento exterior");
+    testarDicionario(hashOpen, "Hash com enderecamento aberto");
 
     return 0;
 }
